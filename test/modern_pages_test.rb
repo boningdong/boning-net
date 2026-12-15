@@ -235,13 +235,13 @@ tests = {
     artwork_meta = artwork_html.scan(/<div class="portfolio-meta">.*?<\/a>/m)
     assert(artwork_meta.length == 3 && artwork_meta.none? { |card| card.include?("<span>") }, "expected Artwork cards to omit subtitles")
 
-    project_titles = ["Scopen", "AR Domino", "Smart Lamp"]
+    project_titles = ["RedenCut", "Scopen", "AR Domino"]
     project_positions = project_titles.map { |title| projects_html.index("<strong>#{title}</strong>") }
     assert(project_positions.all? && project_positions == project_positions.sort, "expected configured Project order")
     project_meta = projects_html.scan(/<div class="portfolio-meta">.*?<\/a>/m)
     assert(project_meta.length == 3 && project_meta.none? { |card| card.include?("<span>") }, "expected Project cards to omit subtitles")
     assert_includes projects_html, "/generated/assets/img/projects/scopen/cover-logo-flat-v2-"
-    assert_includes projects_html, "/generated/assets/img/projects/smartlamp/cover-product-cool-v3-"
+    assert_includes projects_html, "/generated/assets/img/projects/redencut/misty-sunset-"
   end,
   "Projects page is collection backed" => lambda do
     html = built("projects.html")
@@ -253,12 +253,12 @@ tests = {
     assert_includes html, "Software"
     assert_includes html, "Experiments"
     assert_includes html, 'class="projects-hero-separator" aria-hidden="true">-</span>'
-    assert(html.scan("data-project-card").length == 12, "expected 12 collection-backed project cards")
+    assert(html.scan("data-project-card").length == 13, "expected 13 collection-backed project cards")
     assert_includes html, 'data-project-filters'
     assert_includes html, 'data-tags="hardware system-design firmware embedded c pcb java"'
     assert_includes html, 'href="/projects/scopen"'
     assert_includes html, '/generated/assets/img/projects/scopen/cover-'
-    assert_includes hero_html, '<span class="projects-hero-index">2016—2022</span>'
+    assert_includes hero_html, '<span class="projects-hero-index">2016—2026</span>'
     refute_includes hero_html, "Selected work /"
   end,
   "Artwork page uses the modern collection-backed shell" => lambda do

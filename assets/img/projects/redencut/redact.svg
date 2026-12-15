@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="system-ui, sans-serif" fill="#ececef">
+  <title>Restoring 100 milliseconds of speech</title>
+  <defs>
+    <pattern id="ticks" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0v12 M10 6v6 M20 6v6 M30 6v6" stroke="#6b6b75"/>
+    </pattern>
+    <pattern id="stripes" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M0 11 11 0" stroke="#7863bb" stroke-width="6" opacity=".23"/>
+    </pattern>
+    <path id="syllable" stroke-width="1.6" stroke="#9476cb"
+      d="M0-2v4 M3-5v10 M6-13v26 M9-9v18 M12-24v48 M15-19v38 M18-29v58 M21-16v32 M24-21v42 M27-17v34 M30-11v22 M33-9v18 M36-13v26 M39-4v8 M42-7v14 M45-3v6 M48-2v4 M51-1v2"/>
+    <g id="wave">
+      <path d="M40 0h720" stroke="#9476cb" stroke-dasharray="1 2"/>
+      <use href="#syllable" transform="translate(49) scale(1 .55)"/>
+      <use href="#syllable" transform="translate(100) scale(1 .9)"/>
+      <use href="#syllable" transform="translate(210) scale(-1 .34)"/>
+      <use href="#syllable" transform="translate(215) scale(1 .74)"/>
+      <use href="#syllable" transform="translate(320) scale(-1 .45)"/>
+      <use href="#syllable" transform="translate(336) scale(1 .3)"/>
+      <use href="#syllable" transform="translate(394) scale(1 .64)"/>
+      <use href="#syllable" transform="translate(471) scale(1 .8)"/>
+      <use href="#syllable" transform="translate(523) scale(1 .4)"/>
+      <use href="#syllable" transform="translate(642) scale(-1 .72)"/>
+      <use href="#syllable" transform="translate(648) scale(1 .94)"/>
+      <use href="#syllable" transform="translate(700) scale(1 .33)"/>
+    </g>
+    <g id="timeline">
+      <path d="M40 0h720v12H40z" fill="url(#ticks)"/>
+      <rect x="40" y="12" width="720" height="84" rx="3" fill="#282532" stroke="#675782"/>
+      <use href="#wave" y="54"/>
+    </g>
+  </defs>
+  <rect width="800" height="400" fill="#191a1e"/>
+  <g font-size="26" font-weight="500">
+    <text x="40" y="45">Split and delete</text>
+    <text x="40" y="214">Redact</text>
+  </g>
+  <use href="#timeline" y="60"/>
+  <path d="M330 72h140v84H330z" fill="#191a1e" stroke="#191a1e"/>
+  <path d="M330 72v84 M470 72v84" stroke="#9476cb" stroke-width="2"/>
+  <text x="400" y="121" font-size="22" text-anchor="middle" fill="#c3c1cd">Removed</text>
+  <path d="M40 176h720" stroke="#38373e"/>
+  <use href="#timeline" y="228"/>
+  <rect x="370" y="240" width="100" height="84" fill="#393548" fill-opacity=".9"/>
+  <rect x="370" y="240" width="100" height="84" fill="url(#stripes)" stroke="#aa9bde"/>
+  <path d="M330 237v106" stroke="#cec6e6" stroke-dasharray="4 4"/>
+  <path d="M370 240v84 M470 240v84" stroke="#baaae7" stroke-width="2"/>
+  <path d="M370 271v22 M470 271v22" stroke="#ded6ff" stroke-width="5"/>
+  <path d="M330 359h40l-8-7m8 7-8 7" fill="none" stroke="#c1b4f6" stroke-width="2"/>
+  <text x="386" y="366" font-size="24" fill="#d2c8fa">Restore 100 ms</text>
+</svg>
