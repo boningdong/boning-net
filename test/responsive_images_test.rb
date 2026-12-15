@@ -65,7 +65,7 @@ class ResponsiveImagesTest < Minitest::Test
     assert_match(/<img[^>]+loading=["']lazy["']/, collection_html)
   end
 
-  def test_scopen_primary_highlight_uses_the_generated_cover_full_bleed
+  def test_highlights_use_generated_covers_full_bleed
     scopen = frontmatter(File.join(ROOT, "_projects", "scopen.md"))
     projects_html = File.read(File.join(ROOT, "_site", "projects.html"))
     css = File.read(File.join(ROOT, "_site", "assets", "css", "main.css"))
@@ -74,7 +74,11 @@ class ResponsiveImagesTest < Minitest::Test
     assert_match %r{\A/assets/img/projects/scopen/cover(?:-(?:logo|product|blueprint)(?:-flat-v2)?)?\.png\z}, scopen.fetch("cover")
     assert_operator image_width(File.join(ROOT, scopen.fetch("cover").delete_prefix("/"))), :>=, 1600
     generated_name = File.basename(scopen.fetch("cover"), ".png")
-    assert_includes primary_card, "/generated/assets/img/projects/scopen/#{generated_name}-"
+    scopen_card = projects_html[%r{<a class="highlight-card" href="/projects/scopen".*?</a>}m]
+    assert_includes scopen_card, "/generated/assets/img/projects/scopen/#{generated_name}-"
+    assert_includes primary_card, 'href="/projects/redencut"'
+    assert_includes primary_card, "/generated/assets/img/projects/redencut/misty-sunset-"
+    assert_operator image_width(File.join(ROOT, "assets/img/projects/redencut/misty-sunset.jpg")), :>=, 1600
     assert_match(/\.highlight-card img\{[^}]*object-fit:cover/, css)
     refute_match(/\.highlight-card--primary img\{[^}]*(?:padding:4%|object-fit:contain)/, css)
     assert_match(/@media\(max-width: 640px\)\{.*?\.highlights-grid\{grid-template-columns:1fr;grid-template-rows:240px 220px 220px/m, css)
